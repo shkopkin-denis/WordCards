@@ -26,11 +26,23 @@ interface WordCardsDao {
     """)
     fun observeDecksWithStats(now: Long): Flow<List<DeckStatsTuple>>
 
+    @Query("SELECT name FROM decks WHERE id = :deckId LIMIT 1")
+    suspend fun getDeckName(deckId: Long): String?
+
+    @Query("SELECT * FROM words WHERE deckId = :deckId ORDER BY id DESC")
+    fun observeWordsByDeck(deckId: Long): Flow<List<WordEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDeck(deck: DeckEntity): Long
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertWord(word: WordEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertWords(words: List<WordEntity>)
+
+    @Query("DELETE FROM words WHERE id = :wordId")
+    suspend fun deleteWordById(wordId: Long)
 
     @Query("SELECT * FROM app_settings WHERE id = 1")
     fun observeSettings(): Flow<AppSettingsEntity?>
