@@ -33,6 +33,10 @@ class WordCardsRepositoryImpl @Inject constructor(
         return dao.insertDeck(DeckEntity(name = name.trim()))
     }
 
+    override suspend fun deleteDeck(deckId: Long) {
+        dao.deleteDeckById(deckId)
+    }
+
     override suspend fun getDeckName(deckId: Long): String {
         return dao.getDeckName(deckId) ?: "Колода"
     }
