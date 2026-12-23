@@ -3,6 +3,7 @@ package com.example.wordcards.presentation.addword
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,6 +55,17 @@ fun AddWordScreen(
                 onValueChange = viewModel::onEnglishChange,
                 label = { Text("Слово на английском *") },
                 singleLine = true,
+                trailingIcon = {
+                    IconButton(
+                        onClick = viewModel::onSpeakEnglishClick,
+                        enabled = state.english.isNotBlank()
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = "Прослушать"
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             )
 
