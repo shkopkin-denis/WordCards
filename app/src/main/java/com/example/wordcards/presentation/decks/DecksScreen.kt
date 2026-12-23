@@ -159,18 +159,10 @@ private fun DeckItemCard(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Всего слов: ${deck.totalWords} • Изучено: ${deck.learnedWords}",
+                    text = "Слов в колоде: ${deck.totalWords}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (deck.dueWords > 0) {
-                    Text(
-                        text = "К повторению: ${deck.dueWords}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
             }
 
             FilledTonalButton(
