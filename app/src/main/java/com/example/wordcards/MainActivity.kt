@@ -15,6 +15,7 @@ import androidx.navigation.navArgument
 import com.example.wordcards.presentation.addword.AddWordScreen
 import com.example.wordcards.presentation.decks.DecksScreen
 import com.example.wordcards.presentation.theme.WordCardsTheme
+import com.example.wordcards.presentation.training.TrainingScreen
 import com.example.wordcards.presentation.words.WordListScreen
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -40,8 +41,7 @@ class MainActivity : ComponentActivity() {
                                     navController.navigate("words/$deckId")
                                 },
                                 onStartTrainingClick = { deckId ->
-                                    // На Шаге 3 подключим сюда прямой переход на экран тренировки
-                                    navController.navigate("words/$deckId")
+                                    navController.navigate("training/$deckId")
                                 }
                             )
                         }
@@ -55,8 +55,8 @@ class MainActivity : ComponentActivity() {
                                 onAddWordClick = { deckId ->
                                     navController.navigate("add_word/$deckId")
                                 },
-                                onStartTrainingClick = { _ ->
-                                    // Подключим экран тренировки на Шаге 3
+                                onStartTrainingClick = { deckId ->
+                                    navController.navigate("training/$deckId")
                                 }
                             )
                         }
@@ -67,6 +67,20 @@ class MainActivity : ComponentActivity() {
                         ) {
                             AddWordScreen(
                                 onBackClick = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(
+                            route = "training/{deckId}",
+                            arguments = listOf(navArgument("deckId") { type = NavType.LongType })
+                        ) {
+                            TrainingScreen(
+                                onExitToMain = {
+                                    navController.popBackStack(
+                                        route = "decks",
+                                        inclusive = false
+                                    )
+                                }
                             )
                         }
                     }
