@@ -35,6 +35,9 @@ interface WordCardsDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDeck(deck: DeckEntity): Long
 
+    @Query("DELETE FROM decks WHERE id = :deckId")
+    suspend fun deleteDeckById(deckId: Long)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertWord(word: WordEntity): Long
 
