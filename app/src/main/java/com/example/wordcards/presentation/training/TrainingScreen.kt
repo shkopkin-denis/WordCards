@@ -95,7 +95,6 @@ fun TrainingScreen(
             } else {
                 val word = state.currentWord ?: return@Column
 
-                // Карточка занимает почти весь экран
                 ElevatedCard(
                     modifier = Modifier
                         .weight(1f)
@@ -188,7 +187,6 @@ fun TrainingScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Две крупные кнопки: "Стоп" (светло-розовая) и "Пауза"/"Продолжить" (салатовая)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -221,3 +219,63 @@ fun TrainingScreen(
 
                     Button(
                         onClick = viewModel::togglePause,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
+shape = RoundedCornerShape(16.dp),
+colors = ButtonDefaults.buttonColors(
+containerColor = LightGreenKnow,
+contentColor = Color(0xFF1B5E20)
+)
+) {
+Icon(
+imageVector = if (state.isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+contentDescription = null,
+modifier = Modifier.size(28.dp)
+)
+Spacer(modifier = Modifier.width(6.dp))
+Text(
+text = if (state.isPaused) "Продолжить" else "Пауза",
+style = MaterialTheme.typography.titleMedium,
+fontWeight = FontWeight.Bold,
+maxLines = 1
+    )
+}
+}
+}
+}
+}
+}
+@Composable
+private fun TtsWarningBanner(
+message: String,
+onOpenSettings: () -> Unit
+) {
+Card(
+modifier = Modifier.fillMaxWidth(),
+colors = CardDefaults.cardColors(
+containerColor = MaterialTheme.colorScheme.errorContainer
+)
+) {
+Column(modifier = Modifier.padding(12.dp)) {
+Row(verticalAlignment = Alignment.CenterVertically) {
+Icon(
+    imageVector = Icons.Default.Warning,
+contentDescription = null,
+tint = MaterialTheme.colorScheme.onErrorContainer
+)
+Spacer(modifier = Modifier.width(8.dp))
+Text(
+text = message,
+style = MaterialTheme.typography.bodySmall,
+color = MaterialTheme.colorScheme.onErrorContainer,
+modifier = Modifier.weight(1f)
+)
+}
+Spacer(modifier = Modifier.height(6.dp))
+TextButton(onClick = onOpenSettings) {
+Text("Открыть настройки голоса")
+}
+}
+}
+}
