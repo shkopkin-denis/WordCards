@@ -50,4 +50,10 @@ class DecksViewModel @Inject constructor(
             repository.createDeck(name)
         }
     }
+
+    fun onDeleteDeck(deckId: Long) {
+        viewModelScope.launch {
+            repository.deleteDeck(deckId)
+        }
+    }
 }
