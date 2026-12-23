@@ -84,7 +84,13 @@ class TrainingViewModel @Inject constructor(
                 }
                 ttsManager.speakEnglishAndAwait(word.english)
 
-                // 2. Обратный отсчёт заданной паузы (с поддержкой Паузы и досрочного открытия)
+                // Если нажали "Пауза" во время озвучки английского слова — ждём снятия паузы
+                if (_uiState.value.isPaused) {
+                    waitWhilePaused()
+                    ttsManager.speakEnglishAndAwait(word.english)
+                }
+
+                // 2. Обратный отсчёт заданной паузы
                 val totalMillis = flipIntervalSeconds * 1000L
                 val stepMillis = 50L
                 var elapsed = 0L
@@ -112,7 +118,12 @@ class TrainingViewModel @Inject constructor(
                 }
                 ttsManager.speakRussianAndAwait(word.russian)
 
-                // 4. Сразу без задержки цикл переходит к следующему слову в списке
+                // 4. Если нажали "Пауза" прямо во время показа/озвучки русского перевода —
+                // остаёмся на этой карточке до нажатия "Продолжить", затем дослушиваем перевод
+                if (_uiState.value.isPaused) {
+                    waitWhilePaused()
+                    ttsManager.speakRussianAndAwait(word.russian)
+                }
             }
 
             // 5. После окончания всех слов возвращаемся на главный экран
