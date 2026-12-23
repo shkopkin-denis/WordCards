@@ -29,7 +29,7 @@ interface WordCardsDao {
     @Query("SELECT name FROM decks WHERE id = :deckId LIMIT 1")
     suspend fun getDeckName(deckId: Long): String?
 
-    @Query("SELECT * FROM words WHERE deckId = :deckId ORDER BY id DESC")
+    @Query("SELECT * FROM words WHERE deckId = :deckId ORDER BY id ASC")
     fun observeWordsByDeck(deckId: Long): Flow<List<WordEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
