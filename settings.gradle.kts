@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "QuikWords"
+rootProject.name = "WordCards"
 include(":app")
